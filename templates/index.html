@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PRETRIE - Autocomplete Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <!-- url_for makes Flask find the file inside the /static folder -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page">
+
+    <!-- 1. Header -->
+    <header class="top">
+      <div class="brand">PRE<span>TRIE</span></div>
+    </header>
+
+    <!-- 2 + 3. Hero, search box, suggestions -->
+    <section class="hero">
+      <h1>Find the word before you finish typing it.</h1>
+      <input id="search" class="search" type="text" autocomplete="off" spellcheck="false"
+             placeholder="Start typing, for example &quot;car&quot; or &quot;inter&quot;" aria-label="Search words">
+
+      <div class="panel">
+        <!-- Filled in by script.js -->
+        <ul id="suggestions" class="suggestions" aria-live="polite">
+          <li class="hint">Suggestions appear here, most popular first.</li>
+        </ul>
+        <div id="stats" class="stats"></div>
+      </div>
+    </section>
+
+    <!-- 4. How it works (with the live Trie path) -->
+    <section class="block">
+      <h2>How it works</h2>
+      <p class="lead">A Trie stores words one letter per step, so words that begin the same way share the same path. To autocomplete, it follows your letters down the tree and reads the words below that point, instead of checking the whole dictionary.</p>
+      <div id="explorer" class="explorer">
+        <p class="hint">Your prefix path will be drawn here as you type.</p>
+      </div>
+    </section>
+
+    <!-- 5. Performance comparison -->
+    <section class="block">
+      <h2>Trie vs Linear Search</h2>
+      <p class="lead">Run both on your current prefix and compare the work each one does.</p>
+      <button id="run-lab" class="run">Compare</button>
+      <div id="lab-result" class="lab-result"></div>
+      <p class="fineprint">A Trie node visit and a linear word check are different operations, so read the counts as where each method spends effort, not as equal units. Measured time includes sorting for both and varies slightly between runs.</p>
+    </section>
+
+    <!-- 6. Footer -->
+    <footer class="foot">
+      <span id="info-words">0</span> words loaded. Popularity scores are synthetic sample data, not real usage.
+    </footer>
+
+  </div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
